@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杨定会 · 项目</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+<script>
+(function(){
+  try{ if(localStorage.getItem("ydh_entered_v1")) document.documentElement.classList.add("entered"); }catch(e){}
+  document.documentElement.classList.add("js");
+  setTimeout(function(){ document.documentElement.classList.add("no-anim"); },3000);
+  setTimeout(function(){
+    var w=document.getElementById("welcome");
+    if(w && !w.classList.contains("bye")){
+      w.classList.add("bye"); document.body.style.overflow="";
+      try{ localStorage.setItem("ydh_entered_v1","1"); }catch(e){}
+      setTimeout(function(){ w.style.display="none"; },800);
+    }
+  },12000);
+})();
+</script>
+</head>
+<body>
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="w-tag">PERSONAL PAGE</div>
+    <h1>杨定会</h1>
+    <p>数据科学与大数据技术 · 大二</p>
+    <button class="welcome-btn" type="button">Enter</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="index.html">
+      <span class="sq">我</span>
+      <span class="nm">PERSONAL PAGE</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a class="on" href="projects.html">项目</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="phead">
+    <div class="eyebrow">
+      <span class="num">02</span>
+      <span class="ln"></span>
+      <span class="txt">Works</span>
+    </div>
+    <h1>练习记录</h1>
+    <p class="sub">一些课程练习与个人项目的展示，按时间排列。代码都是自己从头写的，也包括中间卡住和重来的部分。</p>
+    <div class="rule"></div>
+  </div>
+
+  <!-- ===================== 01 ===================== -->
+  <article class="work" data-rv>
+    <div class="txt">
+      <div class="repo-head"><span class="repo-name">timeseries-arima</span><span class="repo-badge">已完成</span></div>
+      <span class="no">PROJECT 01 · 2026</span>
+      <h3>三组时间序列，跑通一套预测流程</h3>
+      <p>航班客流 / 道琼斯指数 / 北极海冰 — 从画图、平稳性检验，到 ARIMA 建模与预测，代码全部自己写。</p>
+      <div class="desc-fold">
+        <button class="desc-more" type="button">展开源码说明</button>
+        <div class="desc-body">
+          <p>整体流程是：先用 Pandas 读取和清洗数据，处理缺失值、异常值与时间索引，再画时序图和年月热力图观察趋势、季节与周期；接着用 ADF 检验判断平稳性，对非平稳序列做差分，结合 ACF、PACF 图确定 ARIMA 的阶数，拟合后做残差白噪声检验，确认模型没有留下可提取的信息，最后用滚动预测对比真实值，计算 RMSE 和 MAPE 评估误差。</p>
+          <p>最麻烦的是海冰：一年只有一个观测值，总共四十几个点，趋势只占方差的 4%，季节项却占了 93.6%。一开始按惯性做一阶差分，模型直接崩，后来改用季节差分、把阶数重新定过，预测才稳下来。</p>
+          <p>结果上，航班客流预测的 MAPE 约 12.49%，道琼斯指数约 2.88%；海冰数据最终定阶为 (2,1,1)，季节项解释了约 93.6% 的方差。代码里把数据处理、定阶、拟合、预测和绘图拆成了几个函数，方便换数据集复用。</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="st"><span class="n" data-num="3" data-fix="0">0</span><span class="k">组数据集</span></div>
+        <div class="st"><span class="n">(2,1,1)</span><span class="k">航班与海冰的最终定阶</span></div>
+        <div class="st"><span class="n" data-num="12.49" data-fix="2">0</span><span class="k">航班预测平均误差 MAPE %</span></div>
+      </div>
+
+      <div class="tags"><span>Python</span><span>Pandas</span><span>statsmodels</span><span>ARIMA</span><span>scikit-learn</span></div>
+</div>
+    <div class="shot">
+      <img src="assets/img/series.png" alt="三份时间序列原始走势">
+    </div>
+  </article>
+
+  <!-- 证据墙 -->
+  <div class="plates" data-rv>
+    <div class="plate">
+      <img src="assets/img/forecast.png" alt="ARIMA 拟合与预测">
+      <span class="cp">拟合与预测：实线是真实值，虚线往后是模型给的走势</span>
+    </div>
+    <div class="plate">
+      <img src="assets/img/heatmap.png" alt="年月热力图">
+      <span class="cp">年月热力图：十二年的月度客流，旺季一眼能看出来</span>
+    </div>
+    <div class="plate">
+      <img src="assets/img/decompose.png" alt="季节分解">
+      <span class="cp">加法模型分解：把一条曲线拆成趋势、季节和残差</span>
+    </div>
+  </div>
+
+  <!-- ===================== 02 ===================== -->
+  <article class="work" data-rv>
+    <div class="txt">
+      <div class="repo-head"><span class="repo-name">zhiyu-dianchi</span><span class="repo-badge live">进行中 75%</span></div>
+      <span class="no">PROJECT 02 · 2026</span>
+      <h3>智鱼治滇 · 生物与机器鱼交互与集群智能</h3>
+      <p>中国国际大学生创新大赛（2026）培育项目，高教主赛道 · 本科生创意组。六人小队，指导教师薛婷婷。我负责项目整体推进和数据、算法这一块。</p>
+      <div class="pbar">
+        <div class="pbar-top"><span>progress</span><span>75%</span></div>
+        <div class="track"><div class="fill" data-w="75"></div></div>
+      </div>
+      <div class="desc-fold">
+        <button class="desc-more" type="button">展开项目说明</button>
+        <div class="desc-body">
+          <p>滇池这类高原湖泊，传统监测靠固定站点，覆盖不全、数据滞后，也拿不到水下生物行为与水质的联动关系。我们的方案是：先观测滇池本土鱼群的集群运动，把个体间的聚集、分离、跟随、避障这些互动逻辑抽成可计算的规则，再把这套规则嵌进仿生机器鱼的控制程序，让一群机器鱼自主巡航、协同感知。</p>
+          <p>每条鱼搭载温度、pH、溶解氧、浊度、电导率等传感器，在水下 0–5 米多点连续采样；3–5 条（可扩到 10 条以上）通过无线通信保持队形、分区巡航，遇水草石块自动避障，电量低自动返航。数据汇总到云端平台，形成「水质 + 生物行为」两个维度的监测记录。</p>
+          <p>我目前主要做的是把鱼群互动的观测数据整理成量化指标，再试写集群规则的仿真部分。</p>
+        </div>
+      </div>
+      <div class="tags"><span>集群智能</span><span>Python 仿真</span><span>仿生机器鱼</span><span>水质监测</span></div>
+</div>
+    <div class="shot">
+      <img src="assets/img/proj-zhiyu.png" alt="智鱼治滇项目封面">
+    </div>
+  </article>
+
+  <!-- ===================== 03 ===================== -->
+  <article class="work" data-rv>
+    <div class="txt">
+      <div class="repo-head"><span class="repo-name">escape-site</span><span class="repo-badge">已完成</span></div>
+      <span class="no">PROJECT 03 · 2026</span>
+      <h3>反内耗娱乐决策站</h3>
+      <p>给纠结的人随手安排一个松弛时刻：今天先不努力，抽一个不用负责的选择。原生 HTML / CSS / JS 手写，没上框架。</p>
+      <div class="desc-fold">
+        <button class="desc-more" type="button">展开源码说明</button>
+        <div class="desc-body">
+          <p>页面里有测电量、反最优、抽签、结果、语录墙几个小模块，抽到的结果可以留进语录墙。写完发布上线又是一课：静态托管配错分支、资源目录没跟着传，页面样式全丢，只剩一堆黑字。来回折腾了几轮才搞明白路径和部署的关系。</p>
+        </div>
+      </div>
+      <div class="tags"><span>HTML / CSS</span><span>原生 JS</span><span>GitHub Pages</span></div>
+      <p class="live-note">纠结的时候点下面的链接直接跳转，抽一个不用负责的选择，给自己放个假、释放一下压力。</p>
+      <p class="live-link"><a href="https://ydhydhydhydh.github.io/escape-site/" target="_blank" rel="noopener">ydhydhydhydh.github.io/escape-site →</a></p>
+</div>
+    <div class="shot">
+      <img src="assets/img/proj-escape.png" alt="反内耗娱乐决策站首页">
+    </div>
+  </article>
+
+  <!-- ===================== 专业课实践项目举例 ===================== -->
+  <section class="sec lab-sec" data-rv>
+    <div class="sec-head">
+      <h2>专业课实践项目举例</h2>
+      <span class="en">COURSE PRACTICE</span>
+    </div>
+    <p class="lab-intro">以下是部分课程实践，按「任务—实际结果—关键实现」整理；完整可运行源码、运行截图与实验报告随课程作业提交。</p>
+    <p class="labs-t">Python 程序设计 · 基础实验（基本语法 / 函数分支 / 组合数据类型）</p>
+    <ul class="course-list">
+      <li>
+        <span class="cn">Python 程序设计 · 五星红旗绘制与缩放（基本语法 / turtle）</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>用 input()、int() 读入每格像素数 u，按 30 格宽、20 格高计算旗面尺寸，并用 turtle 画出可等比缩放的五星红旗。</p>
+          <p class="lab-row"><b>实际结果</b>u=10 时宽 300、高 200、面积 60000；u=20 时宽 600、高 400、面积 240000，两次均与预期一致。</p>
+          <p class="lab-row"><b>关键实现</b>input() 得到字符串后用 int() 转换；宽高与 u 成正比，面积 = 600u² 与 u 的平方成正比；turtle 抬笔定位、填充矩形并调用配套 draw_stars(u) 画五星。</p>
+          <details class="code-fold"><summary>关键代码（核心步骤）</summary><pre>u = int(input(&#x27;请输入每格像素数 u（10~20 的整数）：&#x27;))
+width, height = 30 * u, 20 * u
+print(&#x27;宽 =&#x27;, width, &#x27;高 =&#x27;, height, &#x27;面积 =&#x27;, width * height)
+
+t.setup(720, 520)
+t.penup(); t.goto(-15 * u, 10 * u); t.pendown()
+t.color(&#x27;red&#x27;); t.begin_fill()
+for side in (width, height, width, height):
+    t.forward(side); t.right(90)
+t.end_fill()
+from stars import draw_stars
+draw_stars(u); t.hideturtle(); t.done()</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码、运行截图与实验报告随课程提交。</div></details>
+          <p class="cmp-cap">参数对比：u 从 10 增大到 20（长度翻倍，面积按平方变化）</p>
+          <div class="cmp-wrap"><table class="cmp"><thead><tr><th>输入 u</th><th>宽(px)</th><th>高(px)</th><th>面积(px²)</th><th>缩放关系</th></tr></thead><tbody><tr><td><b>u = 10</b></td><td>300</td><td>200</td><td>60000</td><td>基准</td></tr><tr><td><b>u = 20</b></td><td>600</td><td>400</td><td>240000</td><td>长宽均为 2 倍，面积为 2² = 4 倍</td></tr></tbody></table></div>
+        </span>
+      </li>
+      <li>
+        <span class="cn">Python 程序设计 · 文具购物与满减结算（函数 / 分支）</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>用自定义函数计算笔、本两项小计与原价，再按“满 20 元减 2 元、只减一次”结算并打印小票。</p>
+          <p class="lab-row"><b>实际结果</b>2 笔 3 本：4+15=19 元，实付 19；5 笔 2 本：10+10=20 元，实付 18，边界值 20 被正确减 2。</p>
+          <p class="lab-row"><b>关键实现</b>subtotal(price, quantity) 用 return 返回单价×数量；pay(total) 用 if total &gt;= 20 做二分支。改单价只需改调用处实参，函数体不变；若把 return 换成 print，调用结果会变成 None，无法再相加。</p>
+          <details class="code-fold"><summary>关键代码（核心步骤）</summary><pre>def subtotal(price, quantity):
+    return price * quantity
+
+def pay(total):
+    if total &gt;= 20:          # 边界是 &gt;=，正好 20 也要减
+        return total - 2
+    return total
+
+pen_number = int(input(&#x27;笔的数量：&#x27;))
+book_number = int(input(&#x27;本子的数量：&#x27;))
+pen_subtotal = subtotal(2, pen_number)
+book_subtotal = subtotal(5, book_number)
+total = pen_subtotal + book_subtotal
+actual = pay(total)</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码、运行截图与实验报告随课程提交。</div></details>
+          <p class="cmp-cap">输入对比：原价 19（不满）与 20（恰好满减）</p>
+          <div class="cmp-wrap"><table class="cmp"><thead><tr><th>输入（笔/本）</th><th>笔小计</th><th>本小计</th><th>原价</th><th>实付</th><th>判断</th></tr></thead><tbody><tr><td>2 支、3 本</td><td>4 元</td><td>15 元</td><td>19 元</td><td>19 元</td><td>未满 20，不减</td></tr><tr><td>5 支、2 本</td><td>10 元</td><td>10 元</td><td>20 元</td><td>18 元</td><td>正好满 20，减 2 元</td></tr></tbody></table></div>
+        </span>
+      </li>
+      <li>
+        <span class="cn">Python 程序设计 · 运动记录与政策文本词频统计（列表 / 集合 / 字典）</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>用列表保留重复记录、集合求不同项目数、字典统计每个词的次数，并对政策正文分词生成词云。</p>
+          <p class="lab-row"><b>实际结果</b>运动记录 6 条、3 个项目（跑步 3、篮球 2、游泳 1）；政策文本 2968 词、1262 个不同词，前三为农村 66、乡村 49、农业 46。</p>
+          <p class="lab-row"><b>关键实现</b>len(words) 得总数、len(set(words)) 得种数；遍历原列表把次数累加进字典。集合会去重，若只遍历集合，每个词最多计 1 次，无法得到真实频次。</p>
+          <details class="code-fold"><summary>关键代码（核心步骤）</summary><pre>from text_tools import read_words, show_result
+
+for name in (&#x27;sports.txt&#x27;, &#x27;policy.txt&#x27;):
+    words = read_words(name)
+    print(len(words), len(set(words)))      # 总词数、不同词数
+
+    counts = {}
+    for word in words:                       # 必须遍历原列表，保留重复
+        if word in counts:
+            counts[word] = counts[word] + 1
+        else:
+            counts[word] = 1
+
+    top3 = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:3]
+    show_result(counts, name)</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码、运行截图与实验报告随课程提交。</div></details>
+          <p class="cmp-cap">两个文件对比：小样本核对计数逻辑，再换政策文本复用同一套代码</p>
+          <div class="cmp-wrap"><table class="cmp"><thead><tr><th>文件</th><th>总词数</th><th>不同词数</th><th>高频前三</th></tr></thead><tbody><tr><td>sports.txt（6 条运动记录）</td><td>6</td><td>3</td><td>跑步 3 次、篮球 2 次、游泳 1 次</td></tr><tr><td>policy.txt（2026 中央一号文件）</td><td>2968</td><td>1262</td><td>农村 66 次、乡村 49 次、农业 46 次</td></tr></tbody></table></div>
+        </span>
+      </li>
+    </ul>
+    <p class="labs-t">数据分析与可视化 · 统计、建模与可视化</p>
+    <ul class="course-list">
+      <li>
+        <span class="cn">数据分析与可视化（Python）· 鸢尾花数据集机器学习</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>对 150 条样本、4 个特征完成回归、分类、聚类与降维可视化。</p>
+          <p class="lab-row"><b>实际结果</b>线性回归得到花瓣宽 = 0.4158×花瓣长 − 0.3631，R² = 0.9271；逻辑回归与 SVM 完成三类品种分类；k-means 分别按 2、3 类聚类；PCA 降到二维、三维后可直观看到类别分布。</p>
+          <p class="lab-row"><b>关键实现</b>用 pandas 读取并检查缺失值；scikit-learn 的 LinearRegression、LogisticRegression、SVC、KMeans、PCA 分别完成建模，matplotlib 绘制散点、聚类与降维图。</p>
+          <details class="code-fold"><summary>关键代码（核心步骤，完整源码见课程提交的 .py）</summary><pre>from sklearn.datasets import load_iris
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.svm import SVC
+from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+
+iris = load_iris()
+X, y = iris.data, iris.target
+
+# 1) 一元线性回归：用花瓣长度预测花瓣宽度
+lr = LinearRegression().fit(X[:, [2]], X[:, [3]])
+print(lr.coef_, lr.intercept_, lr.score(X[:, [2]], X[:, [3]]))
+# 实际结果：斜率 0.4158、截距 -0.3631，R² = 0.9271
+
+# 2) 分类：逻辑回归与支持向量机
+clf = LogisticRegression(max_iter=200).fit(X, y)
+svm = SVC(kernel=&quot;rbf&quot;).fit(X, y)
+
+# 3) 聚类：分别取 k=2、k=3 对比
+for k in (2, 3):
+    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X)
+
+# 4) 降维到二维，便于画散点图
+X2 = PCA(n_components=2).fit_transform(X)</pre><div class="code-note">说明：以上为与实际结果对应的核心写法；数据读取、训练/测试划分、绘图与评估的完整代码以课程提交文件为准。</div></details>
+          <p class="cmp-cap">参数对比：k-means 取 k=2 与 k=3</p>
+          <div class="cmp-wrap"><table class="cmp"><thead><tr><th>对比项</th><th>k = 2</th><th>k = 3</th></tr></thead><tbody><tr><td>聚类数 <b>k=2</b></td><td>把 150 个样本分成 2 簇，会把三个品种中的两类合并到同一簇</td><td>只看数据中是否存在“大类”差异，不与真实品种一一对应</td></tr><tr><td>聚类数 <b>k=3</b></td><td>分成 3 簇，与鸢尾花的三个品种数量一致</td><td>用于观察无监督聚类能否区分三个品种；是否吻合需结合散点图与聚类结果判断</td></tr></tbody></table></div>
+        </span>
+      </li>
+      <li>
+        <span class="cn">数据分析与可视化（Python）· Titanic 幸存者统计分析</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>对 891 行乘客数据做缺失值检查、分组统计、透视分析与清洗，为分类预测做准备。</p>
+          <p class="lab-row"><b>实际结果</b>年龄缺失 177 条（约 19.9%）、舱位 deck 缺失 688 条（约 77.2%）、登船港口缺失 2 条；按性别、舱位、年龄分组得到不同群体的生还率差异。</p>
+          <p class="lab-row"><b>关键实现</b>用 isnull().sum() 统计缺失，groupby 与 pivot_table 做分组和透视，对高缺失列与缺失值做填充或删除，seaborn 绘制生还率对比图。</p>
+          <details class="code-fold"><summary>关键代码（核心步骤，完整源码见课程提交的 .py）</summary><pre>import pandas as pd
+
+df = pd.read_csv(&quot;titanic.csv&quot;)
+print(df.isna().sum())
+# 实际缺失：年龄 177 条、舱位 deck 688 条、登船港口 2 条
+
+# 年龄用中位数填充；舱位缺失过多，直接删除该列
+df[&quot;Age&quot;] = df[&quot;Age&quot;].fillna(df[&quot;Age&quot;].median())
+df = df.drop(columns=[&quot;Deck&quot;])
+
+# 按性别、舱位分组统计生还率，并用透视表交叉比较
+print(df.groupby(&quot;Sex&quot;)[&quot;Survived&quot;].mean())
+print(df.pivot_table(index=&quot;Pclass&quot;, columns=&quot;Sex&quot;,
+                     values=&quot;Survived&quot;, aggfunc=&quot;mean&quot;))</pre><div class="code-note">说明：以上为与实际结果对应的核心写法；数据读取、训练/测试划分、绘图与评估的完整代码以课程提交文件为准。</div></details>
+        </span>
+      </li>
+      <li>
+        <span class="cn">数据分析与可视化（Python）· 数学函数图像绘制</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>用 matplotlib 以函数式和面向对象两种方式绘制常见函数与三维曲面。</p>
+          <p class="lab-row"><b>实际结果</b>在 [0, 2π] 上画出正弦、余弦曲线并设置线型、标记、图例、网格与刻度；完成多函数同图、半对数 / 双对数坐标，以及二维正态分布的三维曲面。</p>
+          <p class="lab-row"><b>关键实现</b>np.linspace 生成自变量，plt.plot 函数式与 fig, ax = plt.subplots() 面向对象两种写法；semilogx、loglog 设置对数坐标，plot_surface 绘制三维曲面。</p>
+          <details class="code-fold"><summary>关键代码（核心步骤，完整源码见课程提交的 .py）</summary><pre>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 200)
+
+# 函数式写法：plt 状态机
+plt.figure()
+plt.plot(x, np.sin(x), label=&quot;sin&quot;)
+plt.plot(x, np.cos(x), label=&quot;cos&quot;)
+plt.legend(); plt.grid(); plt.xlabel(&quot;x&quot;); plt.show()
+
+# 面向对象写法：显式创建画布与坐标轴
+fig, ax = plt.subplots()
+ax.plot(x, np.sin(x), label=&quot;sin&quot;)
+ax.plot(x, np.cos(x), label=&quot;cos&quot;)
+ax.set_xlabel(&quot;x&quot;); ax.legend(); ax.grid()
+plt.show()</pre><div class="code-note">说明：以上为与实际结果对应的核心写法；数据读取、训练/测试划分、绘图与评估的完整代码以课程提交文件为准。</div></details>
+          <p class="cmp-cap">实现方式对比：函数式 vs 面向对象</p>
+          <div class="cmp-wrap"><table class="cmp"><thead><tr><th>对比项</th><th>函数式 pyplot</th><th>面向对象 fig/ax</th></tr></thead><tbody><tr><td>代码组织</td><td><b>plt.plot</b> 等函数式调用，由当前画布/坐标轴状态机管理</td><td><b>fig, ax = plt.subplots()</b> 显式拿到画布和坐标轴后调用 ax.plot</td></tr><tr><td>多子图</td><td>用 plt.subplot 切换当前子图</td><td>一次得到多个 ax，分别设置，结构更清晰</td></tr><tr><td>适用场景</td><td>快速画单张图、代码简短</td><td>多子图、需要精细控制坐标轴/图例/标题时更易维护</td></tr><tr><td>结果</td><td>两种写法画出的曲线一致，差异在代码组织方式</td><td>同左</td></tr></tbody></table></div>
+        </span>
+      </li>
+<li>
+        <span class="cn">数据分析与可视化（Python）· 企鹅性别分类：逻辑回归 vs KNN</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>基于 penguins 数据集（344 行、7 列，sex 缺失 11 条），用 4 个数值特征加物种、岛屿独热编码，按 8:2 划分（random_state=42、分层），比较逻辑回归与 KNN 对性别的预测。</p>
+          <p class="lab-row"><b>实际结果</b>逻辑回归测试准确率 0.9104、KNN(k=5) 为 0.9254；对 11 条缺失记录两模型有 9 条一致，索引 336、339 两条预测相反。另测得鳍长—体重整体相关 0.8717，而分物种仅 0.4682 / 0.6416 / 0.7027，存在辛普森效应。</p>
+          <p class="lab-row"><b>关键实现</b>标准化、独热编码与模型一起放进 Pipeline，只在训练集上 fit，避免测试集信息泄露；KNN 取 k=5（奇数避免平局，小样本下邻域适中）。</p>
+          <details class="code-fold"><summary>关键代码（核心步骤）</summary><pre>from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+
+pre = ColumnTransformer([
+    (&#x27;num&#x27;, StandardScaler(), NUM_COLS),
+    (&#x27;cat&#x27;, OneHotEncoder(handle_unknown=&#x27;ignore&#x27;), CAT_COLS)])
+
+lr = Pipeline([(&#x27;prep&#x27;, pre), (&#x27;clf&#x27;, LogisticRegression(max_iter=1000))])
+knn = Pipeline([(&#x27;prep&#x27;, pre), (&#x27;clf&#x27;, KNeighborsClassifier(n_neighbors=5))])
+lr.fit(X_train, y_train)
+knn.fit(X_train, y_train)</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码、运行截图与实验报告随课程提交。</div></details>
+          <p class="cmp-cap">模型对比：逻辑回归 vs KNN（同一训练/测试划分）</p>
+          <div class="cmp-wrap"><table class="cmp"><thead><tr><th>模型</th><th>测试集准确率</th><th>F1（两类）</th><th>原理与特点</th></tr></thead><tbody><tr><td>逻辑回归</td><td>0.9104</td><td>约 0.91</td><td>线性决策边界，可解释性强；标准化与独热编码在 Pipeline 内完成</td></tr><tr><td>KNN（k=5）</td><td>0.9254</td><td>约 0.93</td><td>按距离投票，必须先标准化，否则体重等大量纲特征会主导距离</td></tr></tbody></table></div>
+          <p class="lab-row"><b>结论</b>KNN 准确率略高，但 11 条缺失中仍有 2 条与逻辑回归分歧，说明小样本下预测只能作为待核实估计，不能直接当真实标签。</p>
+        </span>
+      </li>
+      <li>
+        <span class="cn">数据结构与算法分析（C 语言）· 上机练习与课程报告</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>围绕线性表、栈、队列、排序与查找等内容完成上机练习，并整理课程报告。</p>
+          <p class="lab-row"><b>实际结果</b>完成对应数据结构的增删改查、排序与查找练习，具体运行结果与代码以课程提交的实验报告为准。</p>
+          <p class="lab-row"><b>关键实现</b>用 C 语言结构体、指针、数组与函数封装实现顺序表、链表、栈、队列及常见排序查找算法。</p>
+        </span>
+      </li>
+    </ul>
+</section>
+
+  <!-- ===================== 站内问答 ===================== -->
+  <section class="ai-sec" data-rv>
+    <div class="sec-head">
+      <h2>问它两句</h2>
+      <span class="en">ASK ABOUT ME</span>
+    </div>
+    <div class="term ai-term">
+      <div class="cmd">$ ./ask --about ydh</div>
+      <div class="ai-log" id="aiLog">
+        <div class="ai-row bot">站内问答已就绪。可以问我：学什么专业、在备什么赛、做过哪些项目、会用哪些工具、怎么联系。</div>
+      </div>
+      <form class="ai-form" id="aiForm" autocomplete="off">
+        <span class="ai-prompt">&gt;</span>
+        <input id="aiInput" type="text" placeholder="输入问题，回车发送" maxlength="60">
+        <button type="submit">发送</button>
+      </form>
+      <div class="ai-tips">
+        <button type="button" data-q="你学什么专业">学什么专业</button>
+        <button type="button" data-q="在备什么比赛">在备什么赛</button>
+        <button type="button" data-q="会哪些工具">会哪些工具</button>
+        <button type="button" data-q="怎么联系你">怎么联系</button>
+      </div>
+    </div>
+    <div class="ai-ask-row ai-ask-inline">
+      <p class="ai-ask-note">这里只回答关于我的简单问题；想把某个算法、工具或项目了解得更深入，可以去豆包继续聊。</p>
+      <a class="ai-ask" href="https://www.doubao.com/chat/" target="_blank" rel="noopener" data-q="请帮我系统介绍一下数据分析、时间序列预测和机器学习的入门路径与常用工具。">
+        <span class="ai-tag">AI</span>去豆包问更深入的问题<span class="ar">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="course-note" data-rv>
+    还有一些零碎的练习放在 GitHub 上，代码不一定好看，但都是自己写的。
+  </p>
+
+  <footer class="foot">
+    <span>© 2026 杨定会</span>
+    <div class="fl">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="contact.html">联系</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var log = document.getElementById('aiLog');
+  var form = document.getElementById('aiForm');
+  var input = document.getElementById('aiInput');
+  if (!form) return;
+
+  var KB = [
+    { k: ['专业', '学什么', '什么专业', '大数据', '数据科学'],
+      a: '数据科学与大数据技术，昆明理工大学理学院，2025 级，现在大二（2029 届）。学的偏数学和代码：概率论、线代、Python、数据库。' },
+    { k: ['比赛', '备赛', '挑战杯', '市调', '竞赛'],
+      a: '现在主要在推进两个竞赛：挑战杯的「智慧矿遂」项目和全国大学生市场调查与分析大赛。前者负责数据整理与结果呈现，后者在做问卷设计、统计分析和调研报告。' },
+    { k: ['项目', '智鱼', '滇池', '机器鱼', '鱼'],
+      a: '在做的项目叫「智鱼治滇」——观测滇池鱼群的集群行为，把互动规则提炼成算法，让机器鱼群自主巡航做水质监测。项目页第二张卡里有完整说明。' },
+    { k: ['工具', '会什么', '技能', '技术栈', '语言', 'python'],
+      a: 'Python（Pandas / NumPy / Matplotlib / statsmodels）、ARIMA 时间序列、统计检验、SQL、Excel、LaTeX，还有 HTML / CSS / 原生 JS。' },
+    { k: ['联系', '邮箱', 'email', '邮件', '电话', '找你'],
+      a: '邮箱 205527706@qq.com，也可以在联系页点「写一封邮件」。' },
+    { k: ['网站', '网页', '反内耗', 'escape'],
+      a: '「反内耗娱乐决策站」是我手写的一个小站，原生 HTML/CSS/JS，上线在 GitHub Pages。项目页第三张卡里有入口。' },
+    { k: ['时间序列', 'arima', '预测'],
+      a: '做过三组：航班客流、道琼斯指数、北极海冰。航班 MAPE 12.49%，道琼斯 MAPE 2.88%，海冰定阶 (2,1,1)，季节项占方差 93.6%。' },
+    { k: ['家乡', '哪里人', '来自', '凤庆', '临沧'],
+      a: '云南临沧凤庆，滇红之乡。现在在昆明读书。' },
+    { k: ['爱好', '喜欢', '业余', '平时'],
+      a: '拍照、运动、美食、出去玩、追星（范丞丞）、拼豆、跳舞，追剧主要是看综艺《现在就出发》。' },
+    { k: ['忙', '最近', '近况', '在干嘛', '在做'],
+      a: '最近在推进智慧矿遂和市调大赛两个竞赛，同时在学 Python 数据分析与可视化、C 语言数据结构，并整理课程报告；剩下的时间都拿去吃饭和补觉了。' },
+    { k: ['你是谁', '谁', '介绍', '名字', '本人'],
+      a: '杨定会，昆明理工大学理学院数据科学与大数据技术 2025 级本科生。这个站是我自己做的小主页。' }
+  ];
+
+  function localAnswer (q) {
+    var t = q.toLowerCase();
+    for (var i = 0; i < KB.length; i++) {
+      for (var j = 0; j < KB[i].k.length; j++) {
+        if (t.indexOf(KB[i].k[j].toLowerCase()) > -1) return KB[i].a;
+      }
+    }
+    return '这个超出我知道的范围了。能问的：专业、在备的比赛、项目、技术栈、时间序列、家乡、爱好、联系方式。';
+  }
+
+  function push (who, text) {
+    var d = document.createElement('div');
+    d.className = 'ai-row ' + who;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  function ask (q) {
+    q = (q || '').trim();
+    if (!q) return;
+    push('me', q);
+    input.value = '';
+    var holder = push('bot', '…');
+    setTimeout(function () { holder.textContent = localAnswer(q); }, 260);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ask(input.value);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.ai-tips button'), function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      ask(b.getAttribute('data-q'));
+    });
+  });
+})();
+</script>
+</body>
+</html>

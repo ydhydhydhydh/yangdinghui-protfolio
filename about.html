@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杨定会 · 关于我</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+<script>
+(function(){
+  try{ if(localStorage.getItem("ydh_entered_v1")) document.documentElement.classList.add("entered"); }catch(e){}
+  document.documentElement.classList.add("js");
+  setTimeout(function(){ document.documentElement.classList.add("no-anim"); },3000);
+  setTimeout(function(){
+    var w=document.getElementById("welcome");
+    if(w && !w.classList.contains("bye")){
+      w.classList.add("bye"); document.body.style.overflow="";
+      try{ localStorage.setItem("ydh_entered_v1","1"); }catch(e){}
+      setTimeout(function(){ w.style.display="none"; },800);
+    }
+  },12000);
+})();
+</script>
+</head>
+<body>
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="w-tag">PERSONAL PAGE</div>
+    <h1>杨定会</h1>
+    <p>数据科学与大数据技术 · 大二</p>
+    <button class="welcome-btn" type="button">Enter</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="index.html">
+      <span class="sq">我</span>
+      <span class="nm">PERSONAL PAGE</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a class="on" href="about.html">关于我</a>
+      <a href="projects.html">项目</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="phead">
+    <div class="eyebrow">
+      <span class="num">01</span>
+      <span class="ln"></span>
+      <span class="txt">About Me</span>
+    </div>
+    <h1>走过的路</h1>
+    <p class="sub">凤庆 → 昆明，2025 级本科生。</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="rail" style="padding-bottom:10px">
+    <div class="blk">
+      <span class="k">技能</span>
+      <div class="chips mono">
+        <span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span>
+        <span>ARIMA</span><span>时间序列</span><span>统计检验</span>
+        <span>SQL</span><span>Excel</span><span>LaTeX</span>
+        <span>HTML / CSS</span><span>原生 JS</span>
+      </div>
+    </div>
+    <div class="blk">
+      <span class="k">最近在做</span>
+      <div class="chips">
+        <span>智慧矿遂备赛</span><span>市调大赛备赛</span><span>Python 数据分析</span><span>C 语言数据结构</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 时间线（可滑动切换） ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>我的时间线</h2>
+      <span class="en">SLIDE TO EXPLORE</span>
+    </div>
+
+    <div class="tl" data-rv>
+      <div class="tl-bar" id="tlbar">
+        <div class="tl-track">
+          <button class="tl-year on" type="button" data-t="0"><span class="ic">🌱</span><span class="y">0–5岁</span><span class="t">凤庆 · 幼年</span></button>
+          <button class="tl-year" type="button" data-t="1"><span class="ic">📚</span><span class="y">7年</span><span class="t">学前班 + 小学</span></button>
+          <button class="tl-year" type="button" data-t="2"><span class="ic">📖</span><span class="y">初中</span><span class="t">诗礼中学 · 三年</span></button>
+          <button class="tl-year" type="button" data-t="3"><span class="ic">✏️</span><span class="y">高中</span><span class="t">凤庆一中 · 三年</span></button>
+          <button class="tl-year" type="button" data-t="4"><span class="ic">💻</span><span class="y">大一</span><span class="t">2025–2026</span></button>
+          <button class="tl-year" type="button" data-t="5"><span class="ic">🚩</span><span class="y">大二</span><span class="t">现在</span></button>
+        </div>
+      </div>
+
+      <div class="tl-hint">
+        <span>拖动上面的年份，或者按 ← → 键切换</span>
+        <span class="tl-idx"><em id="tlnow">01</em> / <span id="tlall">06</span></span>
+      </div>
+
+      <div class="tl-stage">
+
+        <!-- 01 幼年 -->
+        <article class="tl-panel on" data-p="0">
+          <div class="tl-pics">
+            <div class="pic"><img src="assets/img/home-welcome.jpg" alt="凤庆欢迎牌"><span class="txt">凤庆 · 滇红之乡</span></div>
+            <div class="pic"><img src="assets/img/home-tea.jpg" alt="锦绣茶王古茶树"><span class="txt">3200 年的锦绣茶王</span></div>
+          </div>
+          <div class="tl-txt">
+            <span class="cap">幼年 · 云南临沧凤庆</span>
+            <h3>那时候几乎没什么记忆，只记得山和茶</h3>
+            <p>五岁以前的事大多记不完整，留下的印象是茶山、石板路和家里的饭菜，节奏很慢。</p>
+            <button class="more" type="button" data-open="m-home">了解我的家乡 <span class="ar">→</span></button>
+          </div>
+        </article>
+
+        <!-- 02 小学 -->
+        <article class="tl-panel" data-p="1">
+          <div class="tl-pics">
+            <div class="pic"><img src="assets/img/primary-court.jpg" alt="孔兴完小校园"><span class="txt">孔兴完小 · 校园活动</span></div>
+          </div>
+          <div class="tl-txt">
+            <span class="cap">学前班一年 + 小学六年</span>
+            <h3>孔兴完小，一个只有一百多个学生的乡村小学</h3>
+            <p>五岁半读了一年学前班，接着在孔兴完小读完六年。学校在孔兴村孔雀小组，离县城一百多公里，老师不多，教室不大，操场也简单。2021 年县气象局在学校援建了"红领巾气象观测站"，我们在上面学过看天气、做记录。</p>
+            <button class="more" type="button" data-open="m-primary">了解我的小学 <span class="ar">→</span></button>
+          </div>
+        </article>
+
+        <!-- 03 初中 -->
+        <article class="tl-panel" data-p="2">
+          <div class="tl-pics">
+            <div class="pic"><img src="assets/img/junior-gate.jpg" alt="诗礼中学校门"><span class="txt">诗礼中学 · 校门</span></div>
+            <div class="pic"><img src="assets/img/junior-building.jpg" alt="诗礼中学教学楼"><span class="txt">教学楼 · 早年照片</span></div>
+          </div>
+          <div class="tl-txt">
+            <span class="cap">初中三年 · 诗礼中学</span>
+            <h3>诗礼街上的三年</h3>
+            <p>小学毕业后到乡上的诗礼中学读初中，学校在诗礼街，服务整个诗礼乡。18 个班、近九百个学生，有图书室和理化生实验室。校训是"厚德博学、格物远志"，讲立德启智、健体尚美。</p>
+            <button class="more" type="button" data-open="m-junior">了解我的初中 <span class="ar">→</span></button>
+          </div>
+        </article>
+
+        <!-- 04 高中 -->
+        <article class="tl-panel" data-p="3">
+          <div class="tl-pics">
+            <div class="pic"><img src="assets/img/hs-fountain.jpg" alt="校园喷泉"><span class="txt">校园喷泉</span></div>
+            <div class="pic"><img src="assets/img/hs-stairs.jpg" alt="圆形旋转楼梯"><span class="txt">圆形楼梯</span></div>
+          </div>
+          <div class="tl-txt">
+            <span class="cap">高中三年 · 凤庆一中</span>
+            <h3>凤庆一中，一所百年老校</h3>
+            <p>高中到了凤山镇，读凤庆一中。学校前身是 1916 年的凤山书院，是省一级二等完全中学。校园里有喷泉、圆形旋转楼梯、1916 校徽草坪、红砖标语楼、黄色电话亭、第一食堂和逸夫楼，点开看更多随手拍的校园角落。</p>
+            <button class="more" type="button" data-open="m-high">了解我的高中 <span class="ar">→</span></button>
+          </div>
+        </article>
+
+        <!-- 05 大一 -->
+        <article class="tl-panel" data-p="4">
+          <div class="tl-pics">
+            <div class="pic"><img src="assets/img/u1-plane.jpg" alt="草坪上的飞机"><span class="txt">校园草坪</span></div>
+            <div class="pic"><img src="assets/img/u2-hall.jpg" alt="公教楼门廊"><span class="txt">公教楼</span></div>
+          </div>
+          <div class="tl-txt">
+            <span class="cap">大一 · 2025 – 2026</span>
+            <h3>选专业那年，其实挺迷茫</h3>
+            <p>刚进校时对专业没什么概念，翻了很多资料、问了不少人。看到数据正在渗进各行各业，觉得这门手艺还算通用，就报了数据科学与大数据技术。进来之后从 Python 开始一点点学。</p>
+            <button class="more" type="button" data-open="m-choose">为什么是这个专业 <span class="ar">→</span></button>
+          </div>
+        </article>
+
+        <!-- 06 大二 -->
+        <article class="tl-panel" data-p="5">
+          <div class="tl-pics">
+            <div class="pic"><img src="assets/img/u6-corridor.jpg" alt="红砖长廊"><span class="txt">红砖长廊</span></div>
+            <div class="pic"><img src="assets/img/u8-night.jpg" alt="夜晚的广场"><span class="txt">校园夜景</span></div>
+          </div>
+          <div class="tl-txt">
+            <span class="cap">大二 · 现在</span>
+            <h3>两个比赛、一堆课，还有自己瞎折腾的网站</h3>
+            <p>这学期主要在推进两个竞赛：挑战杯的「智慧矿遂」项目、全国大学生市场调查与分析大赛；专业课在学数据分析与可视化（Python）和数据结构与算法分析（C 语言），课程报告也在同步整理。另外，学完网页相关内容后，自己动手做了一个小网站。</p>
+            <div class="chips" style="margin-top:14px">
+              <span>努力地活着</span><span>贪吃 ing</span><span>期末「预习」中</span>
+            </div>
+            <div class="next-step">
+              <div class="ns-row"><span class="ns-k">收获</span><span class="ns-v">从跟着课做练习，到能独立跑完一份数据分析实验：用 Python 把数据从读取、清洗到出图走一遍。</span></div>
+              <div class="ns-row"><span class="ns-k">下一步</span><span class="ns-v">补扎实概率论和机器学习基础，把竞赛题目做得更完整，多攒几个能拿出手的作品。</span></div>
+            </div>
+            <button class="more" type="button" data-open="m-now">我现在在忙什么 <span class="ar">→</span></button>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="tl-nav">
+        <button type="button" id="tlprev"><span>←</span><span>上一段</span></button>
+        <button type="button" id="tlnext"><span>下一段</span><span>→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 爱好 ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>屏幕之外</h2>
+      <span class="en">OFF SCREEN</span>
+    </div>
+
+    <div class="hobby-grid" id="hobbyGrid">
+      <figure class="hcard r-neg" data-i="0">
+        <div class="hbox"><img class="hs on" src="assets/img/hobby/hobby-photo.jpg" alt="拍照"><img class="hs" src="assets/img/hobby/photo-2.jpg" alt="拍照"><img class="hs" src="assets/img/hobby/photo-3.jpg" alt="拍照"><img class="hs" src="assets/img/hobby/photo-4.jpg" alt="拍照"><span class="hnum"><em>1</em>/4</span></div>
+        <figcaption><span class="hn">拍照</span><span class="hd">收集黄昏、云层和校园的角落。点一下换一张。</span></figcaption>
+      </figure>
+      <figure class="hcard r-pos" data-i="1">
+        <div class="hbox"><img class="hs on" src="assets/img/hobby/hobby-sport.jpg" alt="运动"><img class="hs" src="assets/img/hobby/sport-2.jpg" alt="运动"><span class="hnum"><em>1</em>/2</span></div>
+        <figcaption><span class="hn">运动</span><span class="hd">骑车吹风，周末出门动一动。</span></figcaption>
+      </figure>
+      <figure class="hcard r-one" data-i="2">
+        <div class="hbox"><img class="hs on" src="assets/img/hobby/food-2.jpg" alt="美食"><img class="hs" src="assets/img/hobby/hobby-food.jpg" alt="美食"><img class="hs" src="assets/img/hobby/food-3.jpg" alt="美食"><img class="hs" src="assets/img/hobby/food-4.jpg" alt="美食"><img class="hs" src="assets/img/hobby/food-5.jpg" alt="美食"><img class="hs" src="assets/img/hobby/food-6.jpg" alt="瑞幸咖啡"><img class="hs" src="assets/img/hobby/food-7.jpg" alt="提拉米苏与迪拜巧克力风味大福"><img class="hs" src="assets/img/hobby/food-8.jpg" alt="泡菜烤肉拌饭"><img class="hs" src="assets/img/hobby/food-9.jpg" alt="旺仔牛奶与抹茶牛乳"><img class="hs" src="assets/img/hobby/food-10.jpg" alt="芒果西柚甜品"><span class="hnum"><em>1</em>/10</span></div>
+        <figcaption><span class="hn">美食</span><span class="hd">认真对待每一顿热气腾腾的饭。</span></figcaption>
+      </figure>
+      <figure class="hcard r-neg" data-i="3">
+        <div class="hbox"><img class="hs on" src="assets/img/hobby/hobby-trip.jpg" alt="游玩"><img class="hs" src="assets/img/hobby/trip-2.jpg" alt="游玩"><img class="hs" src="assets/img/hobby/trip-3.jpg" alt="游玩"><img class="hs" src="assets/img/hobby/trip-4.jpg" alt="大牯牛山徒步拼图"><img class="hs" src="assets/img/hobby/trip-5.jpg" alt="山顶云海日落"><span class="hnum"><em>1</em>/5</span></div>
+        <figcaption><span class="hn">游玩</span><span class="hd">往山野里走，等一场日出和云海。</span></figcaption>
+      </figure>
+      <figure class="hcard r-pos" data-i="4">
+        <div class="hbox"><img class="hs on" src="assets/img/hobby/idol-5.jpg" alt="追星"><img class="hs" src="assets/img/hobby/idol-6.jpg" alt="追星"><img class="hs" src="assets/img/hobby/hobby-idol.jpg" alt="追星"><img class="hs" src="assets/img/hobby/idol-2.jpg" alt="追星"><img class="hs" src="assets/img/hobby/idol-3.jpg" alt="追星"><img class="hs" src="assets/img/hobby/idol-4.jpg" alt="追星"><img class="hs" src="assets/img/hobby/idol-7.jpg" alt="范丞丞户外墨镜自拍"><img class="hs" src="assets/img/hobby/idol-8.jpg" alt="《现在就出发》综艺合影"><img class="hs" src="assets/img/hobby/idol-9.jpg" alt="范丞丞舞台造型"><img class="hs" src="assets/img/hobby/idol-10.jpg" alt="长城综艺拼图"><img class="hs" src="assets/img/hobby/idol-11.jpg" alt="综艺三人拼图"><img class="hs" src="assets/img/hobby/idol-12.jpg" alt="范丞丞白衬衫造型"><img class="hs" src="assets/img/hobby/idol-13.jpg" alt="范丞丞蓝披肩造型"><img class="hs" src="assets/img/hobby/idol-14.jpg" alt="范丞丞蓝卫衣夜景"><img class="hs" src="assets/img/hobby/idol-15.jpg" alt="范丞丞厨房做饭"><img class="hs" src="assets/img/hobby/idol-16.jpg" alt="范丞丞黑毛领自拍"><span class="hnum"><em>1</em>/16</span></div>
+        <figcaption><span class="hn">追星</span><span class="hd">喜欢范丞丞，追他的舞台和综艺。</span></figcaption>
+      </figure>
+      <figure class="hcard r-one" data-i="5">
+        <div class="hbox"><img class="hs on" src="assets/img/hobby/hobby-bead.jpg" alt="拼豆"><img class="hs" src="assets/img/hobby/bead-2.jpg" alt="拼豆"><img class="hs" src="assets/img/hobby/bead-3.jpg" alt="拼豆"><img class="hs" src="assets/img/hobby/bead-4.jpg" alt="拼豆"><img class="hs" src="assets/img/hobby/bead-5.jpg" alt="像素星星拼豆挂件"><span class="hnum"><em>1</em>/5</span></div>
+        <figcaption><span class="hn">拼豆</span><span class="hd">坐下来慢慢拼，做出喜欢的人物。</span></figcaption>
+      </figure>
+      <figure class="hcard r-neg" data-i="6">
+        <div class="hbox"><img class="hs on" src="assets/img/hobby/hobby-dance.jpg" alt="舞蹈"></div>
+        <figcaption><span class="hn">舞蹈</span><span class="hd">在舞房留一段只属于自己的时间。</span></figcaption>
+      </figure>
+      <figure class="hcard r-pos" data-i="7">
+        <div class="hbox"><img class="hs on" src="assets/img/hobby/hobby-show.jpg" alt="追剧"><img class="hs" src="assets/img/hobby/show-2.jpg" alt="追剧"><img class="hs" src="assets/img/hobby/show-3.jpg" alt="追剧"><img class="hs" src="assets/img/hobby/show-4.jpg" alt="追剧"><span class="hnum"><em>1</em>/4</span></div>
+        <figcaption><span class="hn">追剧</span><span class="hd">下饭综艺《现在就出发》，跟着出发团松弛野游。</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="gal-tip">每张照片点一下就换下一张。</p>
+  </section>
+
+  <section class="sec">
+    <div class="quote" data-rv>
+      <p>跑通了就算成功。</p>
+      <span class="who">杨定会 / 2026</span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 杨定会</span>
+    <div class="fl">
+      <a href="index.html">首页</a>
+      <a href="projects.html">项目</a>
+      <a href="contact.html">联系</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ============ 弹层：家乡 ============ -->
+<div class="modal" id="m-home">
+  <div class="mask" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="关闭">✕</button>
+    <span class="lb">HOMETOWN</span>
+    <h2>云南 · 临沧凤庆</h2>
+    <p class="sm">世界滇红之乡 · 茶马古道上的小县城</p>
+    <div class="body">
+      <p>凤庆在云南西南部、临沧市西北部，东连大理，西接保山，是滇西通往滇南的要道。这里气候温和，年平均气温约 17.1℃，四季都像春天。</p>
+      <div class="sub">滇红之乡</div>
+      <p>1938 年，冯绍裘先生在凤庆创制出第一批工夫红茶，滇红由此走向世界，后来还作为国礼赠给英国女王。抗战时期，滇红以"一吨茶换十吨钢铁"为国家换取外汇和物资。境内小湾镇香竹箐有一株树龄 3200 多年的栽培型古茶树"锦绣茶王"，是世界上现存最古老的人工栽培茶树；滇红茶制作技艺已列入人类非物质文化遗产名录。</p>
+      <div class="sub">茶马古道与文庙</div>
+      <p>鲁史古镇被称为"茶马古道第一镇"，"三街七巷一广场"的格局保存完整，青石板路上还留着当年的马蹄印。凤庆文庙始建于明万历年间，是云南现存第二大文庙。境内有汉、彝、白、苗等 23 个民族。</p>
+      <div class="sub">山水和吃的</div>
+      <p>凤庆是"中国核桃之乡"，核桃种植约 172 万亩；澜沧江穿境而过，有小湾电站和百里长湖。味道上有凤庆粑粑卷、红茶烧肉、腊肉，还有火腿木瓜鸡。</p>
+      <div class="pics">
+        <div class="pic"><img src="assets/img/home-welcome.jpg" alt="凤庆欢迎牌"><span class="txt">滇红 · 凤庆欢迎您</span></div>
+        <div class="pic"><img src="assets/img/home-tea.jpg" alt="锦绣茶王古茶树"><span class="txt">锦绣茶王 · 3200 年</span></div>
+        <div class="pic"><img src="assets/img/home-town.jpeg" alt="鲁史古镇街巷"><span class="txt">鲁史古镇 · 街巷</span></div>
+        <div class="pic"><img src="assets/img/home-caravan.jpeg" alt="茶马古道马帮壁画"><span class="txt">茶马古道 · 马帮</span></div>
+        <div class="pic"><img src="assets/img/home-teaset.jpeg" alt="滇红茶具"><span class="txt">滇红茶具</span></div>
+        <div class="pic"><img src="assets/img/home-food.jpeg" alt="凤庆美食"><span class="txt">家乡味道</span></div>
+      </div>
+      <div class="ai-ask-row">
+        <a class="ai-ask" href="https://www.doubao.com/chat/" target="_blank" rel="noopener" data-q="请介绍云南临沧凤庆的历史、特色物产和值得去的景点。">
+          <span class="ai-tag">AI</span>想了解更多？复制问题去豆包问<span class="ar">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 弹层：小学 ============ -->
+<div class="modal" id="m-primary">
+  <div class="mask" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="关闭">✕</button>
+    <span class="lb">PRIMARY SCHOOL</span>
+    <h2>孔兴完小</h2>
+    <p class="sm">凤庆县诗礼乡孔兴村 · 一所乡村完全小学</p>
+    <div class="body">
+      <div class="sub">学校概况</div>
+      <p>学校创建于 1931 年 9 月，在诗礼乡孔兴村孔雀小组，距县城一百多公里。占地 5176 平方米，校舍 664 平方米，有 6 个普通教室、厨房、学生餐厅和综合楼，服务半径 5 千米，覆盖附近 1900 多村民。</p>
+      <div class="sub">规模与师资</div>
+      <p>在校学生一百二十多人，其中小学六个班、学前班一个班；教师 8 人，一级教师 5 人、二级教师 3 人，有县级骨干教师。</p>
+      <div class="sub">我记得的特色</div>
+      <p>2021 年凤庆县气象局在学校援建了"红领巾气象观测站"，我们用它上气象科普课、做观测记录；学校还搞"小手牵大手"科普进校园，假期有返乡大学生志愿者带来的公益托管课堂。</p>
+      <div class="pics">
+        <div class="pic"><img src="assets/img/primary-court.jpg" alt="孔兴完小校园"><span class="txt">孔兴完小 · 校园活动</span></div>
+      </div>
+      <div class="ai-ask-row">
+        <a class="ai-ask" href="https://www.doubao.com/chat/" target="_blank" rel="noopener" data-q="乡村小学的教育现状和特色课程有哪些？">
+          <span class="ai-tag">AI</span>想了解更多？复制问题去豆包问<span class="ar">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 弹层：初中 ============ -->
+<div class="modal" id="m-junior">
+  <div class="mask" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="关闭">✕</button>
+    <span class="lb">JUNIOR HIGH</span>
+    <h2>诗礼中学</h2>
+    <p class="sm">凤庆县诗礼乡街上小组 · 公办初级中学</p>
+    <div class="body">
+      <div class="sub">沿革</div>
+      <p>学校始建于 1910 年，前身就是诗礼完小；1969 年秋季开始办附设初中班，1985 年秋季正式成为"诗礼中学"。学校服务整个诗礼乡，服务半径约 26 公里。</p>
+      <div class="sub">规模与设施</div>
+      <p>占地约 19742 平方米，校舍近 8000 平方米；有藏书三万多册的图书室，理化生实验室、计算机室和多媒体教室。18 个教学班，在校学生近 900 人，教师 60 余人，有多名市、县级骨干教师。</p>
+      <div class="sub">校风与活动</div>
+      <p>校训是"厚德博学、格物远志"，倡导"做人包容、做事卓越"，讲立德启智、健体尚美。除了学业，学校有冬运会、课后服务成果展示和六一活动，也开法治课、请司法所干部进校做模拟法庭。</p>
+      <div class="pics">
+        <div class="pic"><img src="assets/img/junior-gate.jpg" alt="诗礼中学校门"><span class="txt">诗礼中学 · 校门</span></div>
+        <div class="pic"><img src="assets/img/junior-building.jpg" alt="诗礼中学教学楼"><span class="txt">教学楼 · 早年照片</span></div>
+      </div>
+      <div class="ai-ask-row">
+        <a class="ai-ask" href="https://www.doubao.com/chat/" target="_blank" rel="noopener" data-q="云南乡镇初中的办学情况和校园生活是怎样的？">
+          <span class="ai-tag">AI</span>想了解更多？复制问题去豆包问<span class="ar">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 弹层：高中 ============ -->
+<div class="modal" id="m-high">
+  <div class="mask" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="关闭">✕</button>
+    <span class="lb">HIGH SCHOOL</span>
+    <h2>凤庆县第一中学</h2>
+    <p class="sm">凤山镇龙泉社区大校场 26 号 · 省一级二等完全中学</p>
+    <div class="body">
+      <div class="sub">沿革与规模</div>
+      <p>学校始建于 1916 年，前身是凤山书院（顺宁县立中学），至今一百多年；2013 年被认定为云南省一级二等完全中学。现有教职工 380 人、学生 4000 余人、85 个教学班。</p>
+      <div class="sub">教学与设施</div>
+      <p>教学质量多次获得"云南省高中教育教学质量奖"、临沧市高考质量综合评价第一，蝉联"中国县域百强中学"。学校有藏书二十万余册的图书馆、计算机室、自动录播室和标准化考场监控。</p>
+      <div class="sub">我记忆里的校园</div>
+      <p>喷泉、圆形旋转楼梯、遮出林荫道的大树、第一食堂、逸夫楼，还有写着校训标语的红砖楼、一排黄色电话亭、坡上用绿植拼出的 1916 校徽，以及晚自习前傍晚的走廊。</p>
+      <div class="pics">
+        <div class="pic"><img src="assets/img/hs-fountain.jpg" alt="校园喷泉"><span class="txt">校园喷泉</span></div>
+        <div class="pic"><img src="assets/img/hs-stairs.jpg" alt="圆形旋转楼梯"><span class="txt">圆形楼梯</span></div>
+        <div class="pic"><img src="assets/img/hs-crest.jpg" alt="1916 校徽草坪"><span class="txt">1916 校徽草坪</span></div>
+        <div class="pic"><img src="assets/img/hs-red.jpg" alt="红砖标语楼"><span class="txt">红砖标语楼</span></div>
+        <div class="pic"><img src="assets/img/hs-path.jpg" alt="树荫步道"><span class="txt">树荫步道</span></div>
+        <div class="pic"><img src="assets/img/hs-phone.jpg" alt="黄色电话亭"><span class="txt">黄色电话亭</span></div>
+        <div class="pic"><img src="assets/img/hs-canteen.jpg" alt="第一食堂"><span class="txt">第一食堂</span></div>
+        <div class="pic"><img src="assets/img/hs-dusk.jpg" alt="傍晚走廊"><span class="txt">傍晚走廊</span></div>
+        <div class="pic"><img src="assets/img/hs-yifu.jpg" alt="逸夫楼"><span class="txt">逸夫楼</span></div>
+      </div>
+      <div class="ai-ask-row">
+        <a class="ai-ask" href="https://www.doubao.com/chat/" target="_blank" rel="noopener" data-q="请介绍凤庆县第一中学的历史、办学特色和校园文化。">
+          <span class="ai-tag">AI</span>想了解更多？复制问题去豆包问<span class="ar">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 弹层：选专业 ============ -->
+<div class="modal" id="m-choose">
+  <div class="mask" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="关闭">✕</button>
+    <span class="lb">THE CHOICE</span>
+    <h2>为什么是数据科学与大数据技术</h2>
+    <p class="sm">2025 年夏天 · 填志愿</p>
+    <div class="body">
+      <p>说实话，那会儿对专业没什么概念，志愿表翻来覆去看不懂。就先上网搜：哪个行业在涨、毕业能干什么、要不要学数学。看得越多越乱，也问了家里人、问了学长学姐。</p>
+      <p>最后让我下决定的是一个很朴素的判断——数据这东西正在往各行各业里渗，金融、医疗、交通、环保都在用，学它至少不会太窄。于是填了数据科学与大数据技术。</p>
+      <p>进来之后发现比想象中更偏数学和代码：概率论、线性代数、Python、数据库，一样都躲不掉。但也确实和我想的一样，是门能用的手艺。</p>
+      <div class="pics">
+        <div class="pic"><img src="assets/img/u1-plane.jpg" alt="草坪上的飞机"><span class="txt">校园草坪</span></div>
+        <div class="pic"><img src="assets/img/u2-hall.jpg" alt="公教楼门廊"><span class="txt">公教楼</span></div>
+        <div class="pic"><img src="assets/img/u3-scooter.jpg" alt="一排共享电动车"><span class="txt">校园代步车</span></div>
+        <div class="pic"><img src="assets/img/u4-wood.jpg" alt="秋天的水杉"><span class="txt">秋日水杉</span></div>
+        <div class="pic"><img src="assets/img/u5-tower.jpg" alt="红墙高楼与秋叶"><span class="txt">教学楼一角</span></div>
+      </div>
+      <div class="ai-ask-row">
+        <a class="ai-ask" href="https://www.doubao.com/chat/" target="_blank" rel="noopener" data-q="数据科学与大数据技术专业学什么？就业方向和需要的能力有哪些？">
+          <span class="ai-tag">AI</span>想了解更多？复制问题去豆包问<span class="ar">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 弹层：现在 ============ -->
+<div class="modal" id="m-now">
+  <div class="mask" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="关闭">✕</button>
+    <span class="lb">RIGHT NOW</span>
+    <h2>我现在在忙的几件事</h2>
+    <p class="sm">2026 · 大二上</p>
+    <div class="body">
+            <div class="sub">01 · 挑战杯 · 智慧矿遂</div>
+      <p>参加挑战杯的「智慧矿遂」项目，目前在完善方案与数据材料。我主要负责数据整理、指标统计和结果图表的呈现，配合团队把技术路线和成果说明梳理清楚。</p>
+      <div class="sub">02 · 市场调查与分析大赛</div>
+      <p>参加全国大学生市场调查与分析大赛，完成问卷设计、抽样与数据清洗，运用描述统计、交叉分析等方法处理回收数据，并把分析结果整理成调研报告。</p>
+      <div class="sub">03 · 专业课与课程报告</div>
+      <p>这学期在学数据分析与可视化（Python）、数据结构与算法分析（C 语言），同时完成相应的课程练习与报告，具体实验和代码放在项目页的实践举例里。</p>
+      <div class="sub">04 · 自己的小网站</div>
+      <p>学完网页制作相关内容后，用原生 HTML / CSS / JS 独立做了一个决策小站，作为课程学习的延伸练习。剩下的时间努力地活着、贪吃，然后在期末前紧张地「预习」。</p>
+      <div class="pics">
+        <div class="pic"><img src="assets/img/u6-corridor.jpg" alt="红砖长廊"><span class="txt">红砖长廊</span></div>
+        <div class="pic"><img src="assets/img/u7-bell.jpg" alt="柳树下的警钟"><span class="txt">柳荫警钟</span></div>
+        <div class="pic"><img src="assets/img/u8-night.jpg" alt="夜晚的广场台阶"><span class="txt">校园夜景</span></div>
+        <div class="pic"><img src="assets/img/u9-lotus.jpg" alt="睡莲与荷叶"><span class="txt">荷塘睡莲</span></div>
+        <div class="pic"><img src="assets/img/u10-flag.jpg" alt="路灯旁的国旗"><span class="txt">国旗飘扬</span></div>
+      </div>
+      <div class="ai-ask-row">
+        <a class="ai-ask" href="https://www.doubao.com/chat/" target="_blank" rel="noopener" data-q="挑战杯和全国大学生市场调查与分析大赛分别是什么？大学生一般怎么准备？">
+          <span class="ai-tag">AI</span>想了解更多？复制问题去豆包问<span class="ar">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* ---------- 弹层 ---------- */
+  function open(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    m.querySelector('.box').scrollTop = 0;
+  }
+  function close(m) {
+    m.classList.remove('open');
+    if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { open(btn.getAttribute('data-open')); });
+  });
+  document.querySelectorAll('[data-close]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var m = el.closest('.modal');
+      if (m) close(m);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var m = document.querySelector('.modal.open');
+      if (m) close(m);
+    }
+  });
+
+  /* ---------- 可滑动时间线 ---------- */
+  var bar = document.getElementById('tlbar');
+  if (!bar) return;
+
+  var years = [].slice.call(bar.querySelectorAll('.tl-year'));
+  var panels = [].slice.call(document.querySelectorAll('.tl-panel'));
+  var stage = document.querySelector('.tl-stage');
+  var nowEl = document.getElementById('tlnow');
+  var allEl = document.getElementById('tlall');
+  var prev = document.getElementById('tlprev');
+  var next = document.getElementById('tlnext');
+  var cur = 0;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  if (allEl) allEl.textContent = pad(panels.length);
+
+  function go(n, fromUser) {
+    n = Math.max(0, Math.min(panels.length - 1, n));
+    if (n === cur && fromUser) return;
+    cur = n;
+
+    years.forEach(function (y, k) {
+      y.classList.toggle('on', k === n);
+      y.setAttribute('aria-selected', k === n ? 'true' : 'false');
+    });
+    panels.forEach(function (p, k) { p.classList.toggle('on', k === n); });
+
+    if (nowEl) nowEl.textContent = pad(n + 1);
+    if (prev) prev.disabled = n === 0;
+    if (next) next.disabled = n === panels.length - 1;
+
+    /* 选中的年份滚到中间 */
+    var y = years[n];
+    if (y) {
+      var left = y.offsetLeft - (bar.clientWidth - y.offsetWidth) / 2;
+      if (bar.scrollTo) bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      else bar.scrollLeft = Math.max(0, left);
+    }
+
+    /* 面板在视口外时，轻轻带过去 */
+    if (fromUser && stage) {
+      var r = stage.getBoundingClientRect();
+      if (r.top < 80 || r.top > window.innerHeight - 180) {
+        window.scrollTo({ top: window.scrollY + r.top - 96, behavior: 'smooth' });
+      }
+    }
+  }
+
+  years.forEach(function (y) {
+    y.addEventListener('click', function () {
+      if (bar.dataset.moved === '1') return;   /* 拖动结束时不算点击 */
+      go(parseInt(y.getAttribute('data-t'), 10), true);
+    });
+  });
+
+  if (prev) prev.addEventListener('click', function () { go(cur - 1, true); });
+  if (next) next.addEventListener('click', function () { go(cur + 1, true); });
+
+  /* 键盘左右 */
+  document.addEventListener('keydown', function (e) {
+    if (document.querySelector('.modal.open')) return;
+    if (e.key === 'ArrowLeft') go(cur - 1, true);
+    if (e.key === 'ArrowRight') go(cur + 1, true);
+  });
+
+  /* 鼠标拖动横向滚动 */
+  var down = false, startX = 0, startLeft = 0, moved = false;
+  bar.addEventListener('mousedown', function (e) {
+    down = true; moved = false;
+    startX = e.clientX; startLeft = bar.scrollLeft;
+    bar.classList.add('drag');
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!down) return;
+    var d = e.clientX - startX;
+    if (Math.abs(d) > 4) moved = true;
+    if (moved) bar.scrollLeft = startLeft - d;
+  });
+  window.addEventListener('mouseup', function () {
+    if (!down) return;
+    down = false;
+    bar.classList.remove('drag');
+    bar.dataset.moved = moved ? '1' : '0';
+    setTimeout(function () { bar.dataset.moved = '0'; }, 0);
+  });
+
+  /* 滚轮：竖向转横向 */
+  bar.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      bar.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  go(0, false);
+
+  /* ---------- 爱好：点一下换下一张 ---------- */
+  [].forEach.call(document.querySelectorAll('#hobbyGrid .hcard'), function (card) {
+    var imgs = [].slice.call(card.querySelectorAll('.hs'));
+    var num = card.querySelector('.hnum em');
+    if (imgs.length < 2) return;
+    var k = 0;
+    card.addEventListener('click', function () {
+      imgs[k].classList.remove('on');
+      k = (k + 1) % imgs.length;
+      imgs[k].classList.add('on');
+      if (num) num.textContent = k + 1;
+    });
+  });
+})();
+</script>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

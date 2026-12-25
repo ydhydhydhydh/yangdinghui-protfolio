@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杨定会 · 联系</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+<script>
+(function(){
+  try{ if(localStorage.getItem("ydh_entered_v1")) document.documentElement.classList.add("entered"); }catch(e){}
+  document.documentElement.classList.add("js");
+  setTimeout(function(){ document.documentElement.classList.add("no-anim"); },3000);
+  setTimeout(function(){
+    var w=document.getElementById("welcome");
+    if(w && !w.classList.contains("bye")){
+      w.classList.add("bye"); document.body.style.overflow="";
+      try{ localStorage.setItem("ydh_entered_v1","1"); }catch(e){}
+      setTimeout(function(){ w.style.display="none"; },800);
+    }
+  },12000);
+})();
+</script>
+</head>
+<body>
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="w-tag">PERSONAL PAGE</div>
+    <h1>杨定会</h1>
+    <p>数据科学与大数据技术 · 大二</p>
+    <button class="welcome-btn" type="button">Enter</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="index.html">
+      <span class="sq">我</span>
+      <span class="nm">PERSONAL PAGE</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="projects.html">项目</a>
+      <a class="on" href="contact.html">联系</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="phead">
+    <div class="eyebrow">
+      <span class="num">03</span>
+      <span class="ln"></span>
+      <span class="txt">Contact</span>
+    </div>
+    <h1>留个联系方式</h1>
+    <p class="sub">竞赛组队、课程问题，或者只是想聊聊，都可以直接写。</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="term" data-rv>
+    <div class="cmd">visitor@yidh-site:~$ send_email --to 205527706@qq.com</div>
+    <div class="out">> connecting…[OK] ｜ 一般当天能看到</div>
+  </div>
+
+  <div class="mail" data-rv>
+    <span class="lb">E-MAIL</span>
+    <a class="addr" href="mailto:205527706@qq.com" data-copy="205527706@qq.com">205527706@qq.com</a>
+    <span class="hint">点一下可以复制</span>
+  </div>
+
+  <div class="lines">
+    <div class="line-row" data-rv>
+      <span class="k">GITHUB</span>
+      <span class="v"><a href="https://github.com/ydhydhydydh" target="_blank" rel="noopener">github.com/ydhydhydydh</a></span>
+    </div>
+    <div class="line-row" data-rv>
+      <span class="k">学校</span>
+      <span class="v">昆明理工大学 · 理学院</span>
+    </div>
+    <div class="line-row" data-rv>
+      <span class="k">现在在哪</span>
+      <span class="v">云南 · 昆明</span>
+    </div>
+    <div class="line-row dim" data-rv>
+      <span class="k">在校经历</span>
+      <span class="v">数学建模协会 · 大数据协会 部长</span>
+    </div>
+  </div>
+
+  <div class="mail-actions" data-rv>
+    <a class="btn-mail" href="mailto:205527706@qq.com">
+      <span>写一封邮件</span>
+      <span class="ar">→</span>
+    </a>
+    <a class="btn-webmail" href="https://mail.qq.com" target="_blank" rel="noopener">
+      <span>打开 QQ 邮箱网页版</span>
+      <span class="ar">↗</span>
+    </a>
+  </div>
+
+  <p class="mail-tip" data-rv>
+    点「写一封邮件」会尝试唤起本机邮件客户端；如果没有反应（比如在网页预览里），可以点右侧网页版邮箱，登录后把收件人填成 205527706@qq.com，邮箱地址也可以直接点上面复制。
+  </p>
+
+  <p style="margin-top:28px;color:var(--ink-3);font-size:13.5px" data-rv>
+    如果是为了组队，邮件里直接说你想做的方向和你现在会什么就行，不用写得客气。
+  </p>
+
+  <!-- ============ 留言墙 ============ -->
+  <section class="wall-sec">
+    <div class="wall-head" data-rv>
+      <h2>留言墙</h2>
+      <span class="en">LEAVE A NOTE</span>
+    </div>
+
+    <div class="wall" id="wall"></div>
+
+    <p class="wall-how">不知道写什么？可以写竞赛组队、课程问题、想聊的话题，或者一句简单的问候，两句就够。</p>
+
+    <form class="wf" id="wform" data-rv>
+      <span class="tt">贴一张便利贴</span>
+      <span class="note-sm">这是一个本地留言板：内容只保存在你当前浏览器里，不会上传，也不会直接发到我邮箱。想让我收到，点上面的「写一封邮件」。</span>
+      <div class="row">
+        <input type="text" id="wnick" maxlength="16" placeholder="你的名字（不填就署名“匿名”）">
+      </div>
+      <div class="row" style="grid-template-columns:1fr">
+        <textarea id="wtext" maxlength="200" placeholder="比如：想组队做市调大赛 / 想问 Python 作业 / 随便聊聊，两句就够"></textarea>
+      </div>
+      <div class="act">
+        <span class="cnt"><span id="wcnt">0</span> / 200</span>
+        <button class="send" type="submit"><span>贴上去</span><span class="ar">→</span></button>
+      </div>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 杨定会 · 谢谢看到这里</span>
+    <div class="fl">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="projects.html">项目</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

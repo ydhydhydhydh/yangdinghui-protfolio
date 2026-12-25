@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杨定会 · 首页</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+<script>
+(function(){
+  try{ if(localStorage.getItem("ydh_entered_v1")) document.documentElement.classList.add("entered"); }catch(e){}
+  document.documentElement.classList.add("js");
+  setTimeout(function(){ document.documentElement.classList.add("no-anim"); },3000);
+  setTimeout(function(){
+    var w=document.getElementById("welcome");
+    if(w && !w.classList.contains("bye")){
+      w.classList.add("bye"); document.body.style.overflow="";
+      try{ localStorage.setItem("ydh_entered_v1","1"); }catch(e){}
+      setTimeout(function(){ w.style.display="none"; },800);
+    }
+  },12000);
+})();
+</script>
+</head>
+<body>
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="w-tag">PERSONAL PAGE</div>
+    <h1>杨定会</h1>
+    <p>昆明理工大学 · 数据科学与大数据技术 · 大二</p>
+    <button class="welcome-btn" type="button">Enter</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="index.html">
+      <span class="sq">我</span>
+      <span class="nm">PERSONAL PAGE</span>
+    </a>
+    <nav class="nav">
+      <a class="on" href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="projects.html">项目</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="hero-name">杨定会 <span>YANG DINGHUI</span></div>
+      <div class="term term-json">
+        <div class="cmd">$ whoami</div>
+        <div class="out">杨定会</div>
+        <div class="cmd">$ cat ./identity.json</div>
+        <pre class="json">  {
+    <span class="k">"school"</span>: "昆明理工大学 · 理学院",
+    <span class="k">"major"</span>: "数据科学与大数据技术",
+    <span class="k">"grade"</span>: "2025 级 · 大二",
+    <span class="k">"from"</span>: "云南 · 临沧凤庆",
+    <span class="k">"now"</span>: "昆明"
+  }</pre>
+      </div>
+      <p class="nowline">&gt; now: 努力地活着 · 贪吃 ing · 紧张地期末「预习」</p>
+      <p class="interest">感兴趣的方向：数据分析、可视化，以及自己动手把一个小网站从写到跑通。</p>
+    </div>
+
+    <div class="side">
+      <span class="vtext">云南 · 昆明 · 昆明理工大学</span>
+      <div class="photo">
+        <img src="assets/img/avatar.jpg" alt="杨定会">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec">
+    <div class="sec-head">
+      <h2>从这里开始看</h2>
+      <span class="en">CONTENTS</span>
+    </div>
+
+    <div class="index-list">
+      <a class="idx" href="about.html" data-rv>
+        <span class="no">01</span>
+        <span class="tt">关于我</span>
+        <span class="dd">成长经历 · 爱好</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="idx" href="projects.html" data-rv>
+        <span class="no">02</span>
+        <span class="tt">项目与练习</span>
+        <span class="dd">练习记录</span>
+        <span class="ar">→</span>
+      </a>
+      <a class="idx" href="contact.html" data-rv>
+        <span class="no">03</span>
+        <span class="tt">联系</span>
+        <span class="dd">邮箱 · GitHub</span>
+        <span class="ar">→</span>
+      </a>
+    </div>
+
+    <footer class="foot">
+      <span>© 2026 杨定会</span>
+      <div class="fl">
+        <a href="about.html">关于我</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
