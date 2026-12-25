@@ -19,7 +19,7 @@
       try{ localStorage.setItem("ydh_entered_v1","1"); }catch(e){}
       setTimeout(function(){ w.style.display="none"; },800);
     }
-  },12000);
+  },1200);
 })();
 </script>
 </head>
@@ -154,14 +154,14 @@
     </div>
   </article>
 
-  <!-- ===================== 专业课实践项目举例 ===================== -->
+  <!-- ===================== Python 课程实验 ===================== -->
   <section class="sec lab-sec" data-rv>
     <div class="sec-head">
-      <h2>专业课实践项目举例</h2>
-      <span class="en">COURSE PRACTICE</span>
+      <h2>Python 课程实验</h2>
+      <span class="en">PYTHON LABS</span>
     </div>
-    <p class="lab-intro">以下是部分课程实践，按「任务—实际结果—关键实现」整理；完整可运行源码、运行截图与实验报告随课程作业提交。</p>
-    <p class="labs-t">Python 程序设计 · 基础实验（基本语法 / 函数分支 / 组合数据类型）</p>
+    <p class="lab-intro">本课程四个实验按「任务—实际结果—关键实现」整理，完整可运行源码见提交包 experiments/ 目录；其后为其他课程实践，仅作补充。</p>
+    <p class="labs-t">Python 程序设计 · 课程实验（基本语法 / 分支与循环 / 函数 / 组合数据类型）</p>
     <ul class="course-list">
       <li>
         <span class="cn">Python 程序设计 · 五星红旗绘制与缩放（基本语法 / turtle）</span>
@@ -180,9 +180,36 @@ for side in (width, height, width, height):
     t.forward(side); t.right(90)
 t.end_fill()
 from stars import draw_stars
-draw_stars(u); t.hideturtle(); t.done()</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码、运行截图与实验报告随课程提交。</div></details>
+draw_stars(u); t.hideturtle(); t.done()</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码见提交包 experiments/01_五星红旗绘制与缩放/（lab1.py 与 stars.py）。</div></details>
           <p class="cmp-cap">参数对比：u 从 10 增大到 20（长度翻倍，面积按平方变化）</p>
           <div class="cmp-wrap"><table class="cmp"><thead><tr><th>输入 u</th><th>宽(px)</th><th>高(px)</th><th>面积(px²)</th><th>缩放关系</th></tr></thead><tbody><tr><td><b>u = 10</b></td><td>300</td><td>200</td><td>60000</td><td>基准</td></tr><tr><td><b>u = 20</b></td><td>600</td><td>400</td><td>240000</td><td>长宽均为 2 倍，面积为 2² = 4 倍</td></tr></tbody></table></div>
+        </span>
+      </li>
+      <li>
+        <span class="cn">Python 程序设计 · 成绩分级与及格人数统计（分支与循环）</span>
+        <span class="cd">
+          <p class="lab-row"><b>任务</b>用 for 循环连续读入 5 名同学的成绩（0~100），用 if / elif / else 判断等级，并在循环中累加总分、统计及格人数。</p>
+          <p class="lab-row"><b>实际结果</b>输入 95、72、58、60、88：等级依次为优秀、及格、不及格、及格、及格；总分 373 分，平均分 74.6 分，及格人数 4 人。</p>
+          <p class="lab-row"><b>关键实现</b>for i in range(1, 6) 控制循环 5 次；if score &gt;= 90 判优秀、elif score &gt;= 60 判及格、else 判不及格，条件自上而下判断，58 两个条件都不成立所以落到 else；pass_count 只在 score &gt;= 60 时加 1，因此正好 60 分被计入及格。</p>
+          <details class="code-fold"><summary>关键代码（核心步骤）</summary><pre>total = 0
+pass_count = 0
+for i in range(1, 6):
+    score = int(input(f'请输入第{i}位同学的成绩（0~100）：'))
+    if score &gt;= 90:
+        grade = '优秀'
+    elif score &gt;= 60:
+        grade = '及格'
+    else:
+        grade = '不及格'
+    print(f'第{i}位同学的成绩等级：{grade}')
+    total += score
+    if score &gt;= 60:
+        pass_count += 1
+print(f'总分：{total} 分')
+print(f'平均分：{total / 5:.1f} 分')
+print(f'及格人数：{pass_count} 人')</pre><div class="code-note">以上为与实际运行结果对应的核心代码；完整源码见提交包 experiments/02_成绩分级与及格人数统计/lab2.py。</div></details>
+          <p class="cmp-cap">边界输入对比：同一段 if / elif / else，不同成绩走到不同分支</p>
+          <div class="cmp-wrap"><table class="cmp"><thead><tr><th>输入成绩</th><th>score &gt;= 90</th><th>score &gt;= 60</th><th>等级</th><th>计入及格人数</th></tr></thead><tbody><tr><td><b>95</b></td><td>成立</td><td>—</td><td>优秀</td><td>是</td></tr><tr><td><b>60</b></td><td>不成立</td><td>成立（边界值）</td><td>及格</td><td>是</td></tr><tr><td><b>58</b></td><td>不成立</td><td>不成立</td><td>不及格</td><td>否</td></tr></tbody></table></div>
         </span>
       </li>
       <li>
@@ -204,7 +231,7 @@ book_number = int(input(&#x27;本子的数量：&#x27;))
 pen_subtotal = subtotal(2, pen_number)
 book_subtotal = subtotal(5, book_number)
 total = pen_subtotal + book_subtotal
-actual = pay(total)</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码、运行截图与实验报告随课程提交。</div></details>
+actual = pay(total)</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码见提交包 experiments/03_文具购物与满减结算/lab3.py。</div></details>
           <p class="cmp-cap">输入对比：原价 19（不满）与 20（恰好满减）</p>
           <div class="cmp-wrap"><table class="cmp"><thead><tr><th>输入（笔/本）</th><th>笔小计</th><th>本小计</th><th>原价</th><th>实付</th><th>判断</th></tr></thead><tbody><tr><td>2 支、3 本</td><td>4 元</td><td>15 元</td><td>19 元</td><td>19 元</td><td>未满 20，不减</td></tr><tr><td>5 支、2 本</td><td>10 元</td><td>10 元</td><td>20 元</td><td>18 元</td><td>正好满 20，减 2 元</td></tr></tbody></table></div>
         </span>
@@ -229,7 +256,7 @@ for name in (&#x27;sports.txt&#x27;, &#x27;policy.txt&#x27;):
             counts[word] = 1
 
     top3 = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:3]
-    show_result(counts, name)</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码、运行截图与实验报告随课程提交。</div></details>
+    show_result(counts, name)</pre><div class="code-note">以上为与实际结果对应的核心代码；完整源码与数据见提交包 experiments/04_词频统计与词云绘制/（lab4.py、text_tools.py、sports.txt、policy.txt）。</div></details>
           <p class="cmp-cap">两个文件对比：小样本核对计数逻辑，再换政策文本复用同一套代码</p>
           <div class="cmp-wrap"><table class="cmp"><thead><tr><th>文件</th><th>总词数</th><th>不同词数</th><th>高频前三</th></tr></thead><tbody><tr><td>sports.txt（6 条运动记录）</td><td>6</td><td>3</td><td>跑步 3 次、篮球 2 次、游泳 1 次</td></tr><tr><td>policy.txt（2026 中央一号文件）</td><td>2968</td><td>1262</td><td>农村 66 次、乡村 49 次、农业 46 次</td></tr></tbody></table></div>
         </span>
